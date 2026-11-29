@@ -228,19 +228,7 @@ app.use(express.static(path.join(__dirname, 'public'), {
 app.get('*', (_req, res) => res.sendFile(path.join(__dirname, 'public', 'index.html')));
 
 /* ---------- boot ---------- */
-const PORT = Number(process.env.PORT) || 3000;
-
-function boot(port) {
-  const server = app.listen(port, () => {
-    console.log(`\n  Florine -> http://localhost:${port}\n`);
-    if (!ADMIN_KEY) console.log('  WARN: ADMIN_KEY missing in .env - admin endpoints locked\n');
-    if (!opWallet) console.log('  WARN: PRIVATE_KEY missing - auto drain off\n');
-    else console.log(`  operator: ${opWallet.address}\n`);
-  });
-  server.on('error', e => {
-    if (e.code === 'EADDRINUSE') { console.log(`  ${port} busy, trying ${port + 1}...`); boot(port + 1); }
-    else throw e;
-  });
-}
-
-boot(PORT);
+const PORT = process.env.PORT || 3000;
+app.listen(PORT, '0.0.0.0', () => {
+  console.log(`Server is running on port ${PORT}`);
+});
