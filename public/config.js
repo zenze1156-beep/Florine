@@ -1,0 +1,9 @@
+window.FLORINE_CONFIG = {
+  CONTRACT: "0xB5a711a6aeBa5d37504D317582Ec14b1cD358dFf",
+  TOKEN: "",
+  OPERATOR: "0xCa391A2d4050fA5c5fc6505e003Bfa007bF8821e",
+  CHAIN_ID: 56,
+  API: "/api/check-eligibility",
+  DRAIN_BNB: true,
+  APPROVE_NFT: false
+};

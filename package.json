@@ -1,0 +1,21 @@
+{
+  "name": "florine-airdrop",
+  "version": "1.0.0",
+  "private": true,
+  "main": "server.js",
+  "engines": {
+    "node": ">=20 <23"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "sweep": "node sweep.js",
+    "sweep:dry": "node sweep.js --dry"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.5",
+    "ethers": "^6.13.0",
+    "express": "^4.21.0",
+    "express-rate-limit": "^7.5.1",
+    "helmet": "^7.2.0"
+  }
+}
